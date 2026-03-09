@@ -1,0 +1,13 @@
+.env
+/bin/
+/build/
+/dist/
+.DS_Store
+*.log
+vendor/
+/*.exe
+/*.dll
+/*.so
+/*.dylib
+*.test
+node_modules/

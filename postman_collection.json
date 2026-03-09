@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Etkinlik Yönetimi API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"username\": \"alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"secret\"\n}"},
+        "url": {"raw": "http://localhost:8080/api/register","protocol": "http","host":["localhost"],"port":"8080","path":["api","register"]}
+      }
+    },
+    {
+      "name": "Register - missing fields (400)",
+      "request": {"method": "POST","header": [{"key":"Content-Type","value":"application/json"}],"body": {"mode":"raw","raw":"{\n  \"username\": \"\"\n}"},"url": {"raw": "http://localhost:8080/api/register","protocol": "http","host":["localhost"],"port":"8080","path":["api","register"]}}
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"email\": \"alice@example.com\",\n  \"password\": \"secret\"\n}"},
+        "url": {"raw": "http://localhost:8080/api/login","protocol": "http","host":["localhost"],"port":"8080","path":["api","login"]}
+      }
+    },
+    {
+      "name": "Login - wrong password (401)",
+      "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"alice@example.com\",\n  \"password\": \"wrong\"\n}"},"url":{"raw":"http://localhost:8080/api/login","protocol":"http","host":["localhost"],"port":"8080","path":["api","login"]}}
+    },
+    {
+      "name": "Get Me - unauthorized (401)",
+      "request": {"method":"GET","header":[],"url":{"raw":"http://localhost:8080/api/me","protocol":"http","host":["localhost"],"port":"8080","path":["api","me"]}}
+    },
+    {
+      "name": "Get Me - authorized",
+      "request": {"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"http://localhost:8080/api/me","protocol":"http","host":["localhost"],"port":"8080","path":["api","me"]}}
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],
+        "body": {"mode":"raw","raw":"{\n  \"title\": \"Test Event\",\n  \"description\": \"A test\",\n  \"location\": \"Online\",\n  \"date\": \"2026-12-01T10:00:00Z\",\n  \"capacity\": 2\n}"},
+        "url": {"raw": "http://localhost:8080/api/events","protocol": "http","host":["localhost"],"port":"8080","path":["api","events"]}
+      }
+    },
+    {
+      "name": "Create Event - past date (400)",
+      "request": {"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"Past\",\n  \"date\": \"2000-01-01T10:00:00Z\",\n  \"capacity\": 10\n}"},"url":{"raw":"http://localhost:8080/api/events","protocol":"http","host":["localhost"],"port":"8080","path":["api","events"]}}
+    },
+    {
+      "name": "Get Event",
+      "request": {"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"http://localhost:8080/api/events/{{eventId}}","protocol":"http","host":["localhost"],"port":"8080","path":["api","events","{{eventId}}"]}}
+    },
+    {
+      "name": "Update Event - unauthorized (401)",
+      "request": {"method":"PUT","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{otherToken}}"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"New Title\"\n}"},"url":{"raw":"http://localhost:8080/api/events/{{eventId}}","protocol":"http","host":["localhost"],"port":"8080","path":["api","events","{{eventId}}"]}}
+    },
+    {
+      "name": "Update Event - reduce capacity below participants (400)",
+      "request": {"method":"PUT","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"raw","raw":"{\n  \"capacity\": 0\n}"},"url":{"raw":"http://localhost:8080/api/events/{{eventId}}","protocol":"http","host":["localhost"],"port":"8080","path":["api","events","{{eventId}}"]}}
+    },
+    {
+      "name": "Delete Event - authorized",
+      "request": {"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"http://localhost:8080/api/events/{{eventId}}","protocol":"http","host":["localhost"],"port":"8080","path":["api","events","{{eventId}}"]}}
+    },
+    {
+      "name": "Join Event",
+      "request": {"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"http://localhost:8080/api/events/{{eventId}}/join","protocol":"http","host":["localhost"],"port":"8080","path":["api","events","{{eventId}}","join"]}}
+    },
+    {
+      "name": "Join Event - already joined (400)",
+      "request": {"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"http://localhost:8080/api/events/{{eventId}}/join","protocol":"http","host":["localhost"],"port":"8080","path":["api","events","{{eventId}}","join"]}}
+    },
+    {
+      "name": "Join Event - capacity full (400)",
+      "request": {"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"http://localhost:8080/api/events/{{fullEventId}}/join","protocol":"http","host":["localhost"],"port":"8080","path":["api","events","{{fullEventId}}","join"]}}
+    },
+    {
+      "name": "Leave Event",
+      "request": {"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"http://localhost:8080/api/events/{{eventId}}/leave","protocol":"http","host":["localhost"],"port":"8080","path":["api","events","{{eventId}}","leave"]}}
+    },
+    {
+      "name": "My Events",
+      "request": {"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"http://localhost:8080/api/my-events","protocol":"http","host":["localhost"],"port":"8080","path":["api","my-events"]}}
+    }
+  ]
+}
