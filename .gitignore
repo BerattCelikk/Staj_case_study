@@ -11,3 +11,7 @@ vendor/
 /*.dylib
 *.test
 node_modules/
+*.env
+/.env
+.vscode/
+.idea/
